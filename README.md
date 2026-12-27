@@ -32,8 +32,8 @@ source install/setup.bash
 ```
 
 `bigmap.repos` brings EasyNavigation and `yaets`, `easynav_plugins`, NavMap and
-`easynav_playgrounds`. Three come from the `jmguerreroh` forks until their pull requests are merged
-in EasyNavigation:
+`easynav_playgrounds`, all from EasyNavigation's `rolling` but `easynav_plugins`, which comes from
+the `jmguerreroh` fork until its pull requests are merged:
 
 - `easynav_plugins`, branch `bigmap`: tag `bigmap-experiments-v2` (the plugins of the article's
   experiments) without its `easynav_bigmap_maps_manager`, which is this repository's (a workspace
@@ -43,14 +43,13 @@ in EasyNavigation:
   large NavCels and planner fixes (easynav_plugins#182, #184, #185). When those are merged,
   `bigmap.repos` takes `EasyNavigation/easynav_plugins`.
 
-- NavMap, branch `bigmap`: EasyNavigation/NavMap `rolling`, where what BigMap needs is already
-  merged (`simplify` with `keep_vertices`, `cut_along_lines` and `refine`, NavMap#47; bounds that
-  change from place to place, #46; `navmap_gis_tool` with buildings, `--navmap-out` and
-  `--navmap-keep`, #45), plus geometry patches and chunked RViz meshes (#48, still open), which RViz
-  needs to show large maps and `easynav_plugins` (its Fractal filter) to build. When #48 is merged,
-  `bigmap.repos` takes `EasyNavigation/NavMap`. The article's versions are listed in
-  [bigmap_experiments](https://github.com/jmguerreroh/bigmap_experiments/blob/main/experiments/REPRODUCIBILITY.md).
-- `easynav_playgrounds`, branch `playground_geo` (`easynav_playground_geo`).
+NavMap's `rolling` has what BigMap needs: `simplify` with `keep_vertices`, `cut_along_lines` and
+`refine` (NavMap#47), bounds that change from place to place (#46), `navmap_gis_tool` with
+buildings, `--navmap-out` and `--navmap-keep` (#45), and the geometry patches and chunked RViz
+meshes (#48) that RViz needs to show large maps and `easynav_plugins` (its Fractal filter) to build.
+`easynav_playgrounds` has `easynav_playground_geo` (easynav_playgrounds#47). The article's versions
+are listed in
+[bigmap_experiments](https://github.com/jmguerreroh/bigmap_experiments/blob/main/experiments/REPRODUCIBILITY.md).
 
 `rolling_rviz_qt.cmake` is explained in [`bigmap_bringup`](bigmap_bringup/README.md#build-ros-2-rolling).
 
