@@ -33,20 +33,17 @@ source install/setup.bash
 
 `bigmap.repos` brings EasyNavigation and `yaets`, `easynav_plugins`, NavMap and
 `easynav_playgrounds`, all from EasyNavigation's `rolling` but `easynav_plugins`, which comes from
-the `jmguerreroh` fork until its pull requests are merged:
-
-- `easynav_plugins`, branch `bigmap`: tag `bigmap-experiments-v2` (the plugins of the article's
-  experiments) without its `easynav_bigmap_maps_manager`, which is this repository's (a workspace
-  cannot have the same package twice). Over `rolling`, the NavMap maps manager has the Fractal
-  filter (a merged copy of the map for planning), sensed obstacles at the pose of each cloud and
-  `navmap_path_file` without a package; the NavMap planner `map_key`, dense paths from the robot on
-  large NavCels and planner fixes (easynav_plugins#182, #184, #185). When those are merged,
-  `bigmap.repos` takes `EasyNavigation/easynav_plugins`.
+the `bigmap` branch of the `jmguerreroh` fork until its pull requests are merged: `rolling` with
+the NavMap planner's fixes (easynav_plugins#182: no step through the corner of a hole, no graph for
+degenerate NavCels) and dense paths from the robot on large NavCels (#191), which BigMap's coarse
+NavCels need, and the NavMap maps manager's sensed obstacles at the pose of each cloud and
+`navmap_path_file` without a package (#184), which only the baselines of the experiments use. When
+those are merged, `bigmap.repos` takes `EasyNavigation/easynav_plugins`.
 
 NavMap's `rolling` has what BigMap needs: `simplify` with `keep_vertices`, `cut_along_lines` and
 `refine` (NavMap#47), bounds that change from place to place (#46), `navmap_gis_tool` with
-buildings, `--navmap-out` and `--navmap-keep` (#45), and the geometry patches and chunked RViz
-meshes (#48) that RViz needs to show large maps and `easynav_plugins` (its Fractal filter) to build.
+buildings, `--navmap-out` and `--navmap-keep` (#45), and the chunked RViz meshes (#48) that RViz
+needs to show large maps.
 `easynav_playgrounds` has `easynav_playground_geo` (easynav_playgrounds#47). The article's versions
 are listed in
 [bigmap_experiments](https://github.com/jmguerreroh/bigmap_experiments/blob/main/experiments/REPRODUCIBILITY.md).

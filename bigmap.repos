@@ -1,5 +1,5 @@
-# Dependencies of BigMap, at the versions of the article's experiments (bigmap_experiments,
-# tag bigmap-experiments-v2). From the workspace root:
+# Dependencies of BigMap (the versions of the article's experiments are in bigmap_experiments'
+# REPRODUCIBILITY.md). From the workspace root:
 #   vcs import src < src/BigMap/bigmap.repos
 repositories:
   EasyNavigation:
@@ -10,8 +10,8 @@ repositories:
     type: git
     url: https://github.com/fmrico/yaets.git
     version: rolling
-  # easynav_plugins: tag bigmap-experiments-v2 (the article's) without easynav_bigmap_maps_manager,
-  # which is BigMap's. Fork until merged in EasyNavigation/easynav_plugins (#182, #184, #185).
+  # easynav_plugins: rolling with #182 and #191 (the NavMap planner) and #184 (the NavMap maps
+  # manager of the experiments' baselines). Fork until merged in EasyNavigation/easynav_plugins.
   easynav_plugins:
     type: git
     url: https://github.com/jmguerreroh/easynav_plugins.git
